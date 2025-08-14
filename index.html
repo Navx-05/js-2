@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dynamic Product Filter with Dropdown</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    select {
+      padding: 8px;
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+    .product-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .product {
+      border: 1px solid #ccc;
+      padding: 10px;
+      width: 150px;
+      text-align: center;
+      border-radius: 6px;
+      background-color: #f9f9f9;
+      transition: transform 0.2s;
+    }
+    .product:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+<h2>Dynamic Product Filter</h2>
+
+<!-- Dropdown Menu -->
+<label for="categoryFilter">Filter by Category:</label>
+<select id="categoryFilter">
+  <option value="all">All</option>
+  <option value="shoes">Shoes</option>
+  <option value="shirts">Shirts</option>
+  <option value="gadgets">Gadgets</option>
+</select>
+
+<!-- Product List -->
+<div class="product-list" id="productList">
+  <div class="product" data-category="shoes">Running Shoes</div>
+  <div class="product" data-category="shoes">Sneakers</div>
+  <div class="product" data-category="shirts">Casual Shirt</div>
+  <div class="product" data-category="shirts">Formal Shirt</div>
+  <div class="product" data-category="gadgets">Smartphone</div>
+  <div class="product" data-category="gadgets">Smartwatch</div>
+</div>
+
+<script>
+  // Get references to elements
+  const categoryFilter = document.getElementById("categoryFilter");
+  const products = document.querySelectorAll(".product");
+
+  // Event Listener for Dropdown
+  categoryFilter.addEventListener("change", function() {
+    const selectedCategory = categoryFilter.value;
+
+    products.forEach(product => {
+      const productCategory = product.getAttribute("data-category");
+
+      // Show all if "all" is selected, otherwise filter
+      if (selectedCategory === "all" || selectedCategory === productCategory) {
+        product.style.display = "block";
+      } else {
+        product.style.display = "none";
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
